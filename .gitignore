@@ -1,0 +1,12 @@
+# Python & local cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+_site/
+_raw/
+
+# Media / OS
+*.mp4
+*.zip
+.DS_Store
+Thumbs.db

@@ -1,0 +1,91 @@
+name: Deploy Sales Showcase (GitHub Pages)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-showcase
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Security Sterility Gate, Optimize 3 Videos & Upload Artifact
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run Public Sterility Guard Tests (Fail-Fast)
+        run: |
+          pip install pytest --quiet
+          pytest -v
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: Download 3 Demo MP4s & Optimize for Web Streaming (FFmpeg)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p _site/media _raw
+          cp -r docs/index.html docs/assets docs/data _site/
+          touch _site/.nojekyll
+
+          gh release download demo-samples --dir _raw --pattern "*.mp4"
+
+          for f in _raw/*.mp4; do
+            base=$(basename "$f" .mp4)
+            echo "Optimizing $base for fast web streaming..."
+            ffmpeg -y -hide_banner -loglevel error \
+              -i "$f" \
+              -vf "scale=720:-2" \
+              -c:v libx264 -preset fast -crf 28 -pix_fmt yuv420p \
+              -c:a aac -b:a 96k \
+              -movflags +faststart \
+              "_site/media/${base}.mp4"
+
+            echo "Extracting poster thumbnail for $base..."
+            ffmpeg -y -hide_banner -loglevel error \
+              -ss 00:00:01.5 -i "$f" \
+              -frames:v 1 -vf "scale=720:-2" -q:v 3 \
+              "_site/media/${base}.jpg"
+          done
+
+          ls -lh _site/media/
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages Artifact (v4)
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: '_site'
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remotion Video Builder PRO — Visual Mode Showcase</title>
+  <meta
+    name="description"
+    content="Bandingkan langsung 3 Mode Visual Studio Remotion Video Builder PRO (Illustrated, SVG Rig v2, Programmatic Visual Metaphor v3) yang dioptimalkan untuk Gemini Web & Task."
+  />
+  <meta property="og:title" content="Remotion Video Builder PRO — Visual Mode Showcase" />
+  <meta
+    property="og:description"
+    content="Screening room interaktif 3 mode visual React + TypeScript Remotion 4.0.550 (9:16, 1080×1920, 30 fps) oleh IntisariApps."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/showcase.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand-mark">
+          <span class="signal-dot" aria-hidden="true"></span>
+          <span class="mono-label">REMOTION VIDEO BUILDER PRO · v1.5.0</span>
+        </div>
+        <nav class="hero-actions" aria-label="Navigasi utama">
+          <a class="btn btn-ghost" href="#features">Keunggulan PRO</a>
+          <a id="hero-order-btn" class="btn btn-primary" href="#order">Dapatkan Versi PRO</a>
+        </nav>
+      </div>
+
+      <div class="hero-copy">
+        <h1>Satu Naskah. Tiga Jalur Render Studio.</h1>
+        <p class="hero-subtitle">
+          Bandingkan hasil nyata ketiga mode visual <strong>Remotion Video Builder PRO</strong> yang
+          dirancang khusus agar stabil merender video otomatis di <strong>Gemini Web / Task</strong>:
+          <span class="topic-pill">“Kenapa Manusia Harus Merasa Gagal”</span>
+        </p>
+      </div>
+
+      <dl class="spec-strip" aria-label="Spesifikasi render sampel">
+        <div class="spec-item">
+          <dt>Rasio &amp; Resolusi</dt>
+          <dd class="mono-val">9:16 · 1080×1920</dd>
+        </div>
+        <div class="spec-item">
+          <dt>Frame Rate &amp; Durasi</dt>
+          <dd class="mono-val">30 fps · 52,6 detik</dd>
+        </div>
+        <div class="spec-item">
+          <dt>Target Eksekusi Utama</dt>
+          <dd class="mono-val">Gemini Web &amp; Scheduled Task</dd>
+        </div>
+        <div class="spec-item">
+          <dt>Caption &amp; Engine</dt>
+          <dd class="mono-val">Word-Synced · Remotion 4.0.550</dd>
+        </div>
+      </dl>
+    </header>
+
+    <section class="transport-bar" aria-label="Kontrol pemutaran sinkron">
+      <div class="transport-primary">
+        <button id="sync-play-btn" class="btn btn-transport" type="button" aria-pressed="false">
+          <span class="play-icon" aria-hidden="true">▶</span>
+          <span id="sync-play-label">Putar 3 Mode Serentak</span>
+        </button>
+
+        <button id="sync-reset-btn" class="btn btn-icon" type="button" title="Ulang dari 00:00">
+          ↺ 00:00
+        </button>
+
+        <div class="scrubber-wrap">
+          <label for="sync-scrubber" class="sr-only">Posisi waktu sinkron</label>
+          <input id="sync-scrubber" type="range" min="0" max="52.6" step="0.1" value="0" />
+          <span id="sync-timecode" class="mono-val timecode">00:00.0 / 00:52.6</span>
+        </div>
+      </div>
+
+      <div class="transport-secondary">
+        <div class="audio-control">
+          <span class="mono-label">AUDIO SOLO:</span>
+          <select id="audio-source-select" aria-label="Pilih saluran audio aktif">
+            <option value="illustrated">1. Illustrated</option>
+            <option value="svg-rig">2. SVG Rig</option>
+            <option value="programmatic">3. Programmatic</option>
+            <option value="none">Bisukan Semua</option>
+          </select>
+        </div>
+
+        <div class="filter-group" role="tablist" aria-label="Filter mode visual">
+          <button class="filter-chip is-active" data-filter="all" type="button">Semua (3)</button>
+          <button class="filter-chip" data-filter="illustrated" type="button">Ilustrasi AI</button>
+          <button class="filter-chip" data-filter="svg" type="button">Karakter SVG</button>
+          <button class="filter-chip" data-filter="code" type="button">100% Kode</button>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <section id="modes-grid" class="modes-grid" aria-label="Galeri 3 mode visual">
+        <div class="loading-state">Memuat katalog 3 mode visual…</div>
+      </section>
+
+      <section class="compare-section" aria-labelledby="compare-heading">
+        <div class="section-head">
+          <h2 id="compare-heading">Ringkasan Perbandingan 3 Mode Visual</h2>
+          <p>Setiap mode memiliki karakter berbeda — pilih sesuai emosi topik dan gaya kanal Anda.</p>
+        </div>
+        <div class="table-scroll">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Mode Visual</th>
+                <th>Karakter Aset</th>
+                <th>Kecepatan Render</th>
+                <th>Paling Cocok Untuk</th>
+              </tr>
+            </thead>
+            <tbody id="compare-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="features" class="features-section" aria-labelledby="features-heading">
+        <div class="section-head">
+          <h2 id="features-heading">Kenapa Remotion Video Builder PRO?</h2>
+          <p>Bukan sekadar kumpulan prompt — ini adalah arsitektur produksi video siap render yang telah diuji langsung di sandbox Gemini Web &amp; Task.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card">
+            <span class="mono-label">01 · CORE GEMINI WEB</span>
+            <h3>Anti-Gagal di Sandbox</h3>
+            <p>Dilengkapi aturan pengaman browser headless, font 100% offline, dan manajemen render anti-timeout agar video MP4 benar-benar jadi tanpa error teknis berulang.</p>
+          </article>
+          <article class="feature-card">
+            <span class="mono-label">02 · KONTROL 1-2-3</span>
+            <h3>Alur 1 Step per Giliran</h3>
+            <p>Cukup balas angka <code>1</code>, <code>2</code>, atau <code>3</code> dari ide naskah, audio/TTS, validasi visual 1 frame, hingga render MP4 final &amp; arsip Google Drive/Sheets.</p>
+          </article>
+          <article class="feature-card">
+            <span class="mono-label">03 · AUDIO-SYNCED</span>
+            <h3>Subtitle &amp; Animasi Presisi</h3>
+            <p>Caption kata-per-kata otomatis di pita aman lintas platform (TikTok, Reels, Shorts) + sinkronisasi lip-sync karakter &amp; visual metaphor tepat di kata kunci.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="order" class="order-banner" aria-labelledby="order-heading">
+        <div class="order-copy">
+          <span class="mono-label">INTISARIAPPS · COMMERCIAL EDITION</span>
+          <h2 id="order-heading">Siap Produksi Video Otomatis Skala Studio?</h2>
+          <p>
+            Dapatkan paket lengkap <strong>Remotion Video Builder PRO (v1.5.0)</strong> berisi 3 Mode Visual Studio,
+            template React + TypeScript terkunci, skrip audio &amp; caption otomatis, serta panduan instalasi untuk Gemini Web / Task.
+          </p>
+        </div>
+        <div class="order-actions">
+          <a id="main-order-btn" class="btn btn-primary btn-lg" href="#order">
+            Dapatkan Versi PRO →
+          </a>
+          <span class="order-note">Lisensi pemakaian video komersial tak terbatas · Ekosistem IntisariApps</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <strong>Remotion Video Builder PRO v1.5.0</strong> oleh <strong>IntisariApps</strong> ·
+        Sampel video master 1080p di-host di
+        <a
+          href="https://github.com/intisariapps-com/remotion-video-builder/releases/tag/demo-samples"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Release <code>demo-samples</code>
+        </a>.
+      </p>
+      <p class="license-disclaimer">
+        Disclaimer Lisensi: Remotion gratis untuk individu &amp; organisasi ≤ 3 karyawan; perusahaan &gt; 3 karyawan
+        wajib memiliki <a href="https://github.com/remotion-dev/remotion/blob/main/LICENSE.md" target="_blank" rel="noopener noreferrer">Remotion Company License</a> terpisah.
+      </p>
+    </footer>
+  </div>
+
+  <!-- Theater Modal -->
+  <div id="theater-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <span id="modal-badge" class="mono-label"></span>
+          <h3 id="modal-title"></h3>
+        </div>
+        <button id="modal-close-btn" class="btn btn-icon" type="button" aria-label="Tutup tampilan besar">
+          ✕ Tutup
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-stage">
+          <video id="modal-video" controls playsinline preload="metadata"></video>
+        </div>
+        <div class="modal-meta">
+          <p id="modal-desc"></p>
+          <ul id="modal-tags" class="tag-list"></ul>
+          <div class="modal-actions">
+            <a id="modal-order-btn" class="btn btn-primary" href="#order">Dapatkan Versi PRO</a>
+            <a
+              id="modal-download-link"
+              class="btn btn-ghost"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Unduh Sampel 1080p
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="assets/showcase.js" defer></script>
+</body>
+</html>

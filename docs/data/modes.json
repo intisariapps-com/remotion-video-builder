@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "title": "Remotion Video Builder PRO — Visual Mode Showcase",
+    "version": "v1.5.0",
+    "sample_topic": "Kenapa Manusia Harus Merasa Gagal",
+    "aspect_ratio": "9:16",
+    "resolution": "1080×1920",
+    "fps": 30,
+    "duration_seconds": 52.6,
+    "remotion_version": "4.0.550",
+    "order_url": "#order",
+    "order_cta_label": "Dapatkan Versi PRO"
+  },
+  "modes": [
+    {
+      "id": "illustrated",
+      "order": 1,
+      "anchor": "illustrated",
+      "name": "Illustrated Plate + Ken Burns",
+      "visual_mode_value": "Illustrated Plate + Ken Burns",
+      "tagline": "Ilustrasi editorial per lokasi dengan gerak kamera sinematik",
+      "description": "1 ilustrasi kohesif untuk setiap adegan dengan zoom & pan Ken Burns halus, gradasi kontras, Headline/Subheadline Cognitive Anchor, serta caption simetris.",
+      "best_for": "Storytelling, reflektif, spiritual, dokumenter singkat, edukasi atmosferik",
+      "render_speed": "Cepat",
+      "asset_needs": "Ilustrasi AI per adegan + overlay teks kinetik",
+      "tags": ["Ken Burns", "Image Plates", "Cognitive Anchor", "CaptionBar"],
+      "accent": "#E9A825",
+      "capabilities": {
+        "has_svg_rig": false,
+        "has_illustration": true,
+        "is_pure_code": false
+      },
+      "web_video_path": "media/gagal_1_illustrated.mp4",
+      "poster_path": "media/gagal_1_illustrated.jpg",
+      "release_url": "https://github.com/intisariapps-com/remotion-video-builder/releases/download/demo-samples/gagal_1_illustrated.mp4",
+      "resolution": "1080×1920",
+      "fps": 30,
+      "duration_label": "00:52"
+    },
+    {
+      "id": "svg-rig",
+      "order": 2,
+      "anchor": "svg-rig",
+      "name": "SVG Character Rigging",
+      "visual_mode_value": "SVG Character Rigging",
+      "tagline": "Maskot 2D ekspresif 2-sendi, 4 viseme, walk cycle & Story Props",
+      "description": "Karakter SVG hierarki 2-sendi dengan 4 bentuk mulut viseme tersinkron audio, lirikan mata ke properti, follow-through alami, dan Interactive Story Props di atas latar parallax 3 lapis.",
+      "best_for": "Explainer maskot, konten edukasi ramah, serial karakter brand",
+      "render_speed": "Sangat Cepat",
+      "asset_needs": "100% vektor SVG React (tanpa gambar raster)",
+      "tags": ["2-Joint Rig", "4-Viseme Lip-Sync", "Walk Cycle", "Story Props"],
+      "accent": "#E05A47",
+      "capabilities": {
+        "has_svg_rig": true,
+        "has_illustration": false,
+        "is_pure_code": true
+      },
+      "web_video_path": "media/gagal_2_svg_rig.mp4",
+      "poster_path": "media/gagal_2_svg_rig.jpg",
+      "release_url": "https://github.com/intisariapps-com/remotion-video-builder/releases/download/demo-samples/gagal_2_svg_rig.mp4",
+      "resolution": "1080×1920",
+      "fps": 30,
+      "duration_label": "00:52"
+    },
+    {
+      "id": "programmatic",
+      "order": 3,
+      "anchor": "programmatic",
+      "name": "Programmatic Motion Graphics",
+      "visual_mode_value": "Programmatic Motion Graphics",
+      "tagline": "Visual Metaphor Engine 100% kode + Headline Cognitive Anchor",
+      "description": "8 Visual Beats prosedural sinkron kata kunci (Shatter, Paradigm Toggle, Dual Curve, Neural Reroute, Trap Loop, Calibration, Compass Morph, Breathing v2.0) — tajam di resolusi apa pun.",
+      "best_for": "Bisnis, data, mekanisme psikologi, kerangka berpikir, konten SaaS/teknologi",
+      "render_speed": "Tercepat",
+      "asset_needs": "100% kode React + SVG (nol gambar eksternal)",
+      "tags": ["Visual Metaphors", "3-Zone Stage", "Audio-Synced", "Cognitive Anchor"],
+      "accent": "#2EC4B6",
+      "capabilities": {
+        "has_svg_rig": false,
+        "has_illustration": false,
+        "is_pure_code": true
+      },
+      "web_video_path": "media/gagal_4_programmatic.mp4",
+      "poster_path": "media/gagal_4_programmatic.jpg",
+      "release_url": "https://github.com/intisariapps-com/remotion-video-builder/releases/download/demo-samples/gagal_4_programmatic.mp4",
+      "resolution": "1080×1920",
+      "fps": 30,
+      "duration_label": "00:52"
+    }
+  ]
+}
